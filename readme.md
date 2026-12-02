@@ -602,6 +602,7 @@ This is the project's curation history: entries that were removed, moved to Foun
 | [MIT OCW: Mechanical Engineering](https://ocw.mit.edu/search/?d=Mechanical%20Engineering&s=department_course_numbers.sort_coursenum)         | Free mechanical-engineering courses         |
 | [awesome-mecheng](https://github.com/m2n037/awesome-mecheng)                                   | General mechanical-engineering awesome list |
 | [awesome-digital-twins](https://github.com/edt-community/awesome-digital-twins)                | Digital-twin resources                      |
+| [Awesome Embodied AI](https://github.com/fendouai/awesome-embodied-ai) | Robotics hardware, software and simulation resources in English and Chinese |
 | [Roboflow Universe](https://universe.roboflow.com/)                                            | Computer-vision datasets                    |
 
 ---
