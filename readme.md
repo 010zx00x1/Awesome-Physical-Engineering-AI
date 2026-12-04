@@ -286,6 +286,7 @@ AI used to predict material behavior, discover candidate materials, or learn pro
 | [MatterGen](https://github.com/microsoft/mattergen) | Generate inorganic material candidates | Generative crystal/material model      | Candidate crystal structures conditioned on target properties        |       ✅      | **Research**   |
 | [MatterSim](https://github.com/microsoft/mattersim) | Atomistic materials simulation         | Learned interatomic / foundation model | Energies, forces and material-behavior predictions                   |       ✅      | **Research**   |
 | [Citrine Informatics](https://citrine.io/)          | Materials/process-property modeling    | Materials-specific ML                  | Property predictions, virtual experiments and candidate formulations |      🔒      | **Production** |
+| [MatterSeek](https://www.yuyaomatterseek.net/) | Forward and inverse design | Non-language physics foundation model | Composition, crystal structure, processing route and expected performance | 🔒 | **Production** |
 
 Materials databases and conventional analysis libraries such as Materials Project and pymatgen belong in Foundations rather than being labeled AI.
 
