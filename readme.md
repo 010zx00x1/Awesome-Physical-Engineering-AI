@@ -370,6 +370,7 @@ Official vendor integrations, mature OSS systems, and small proof-of-concepts sh
 | [KiCad MCP](https://github.com/lamaalrajih/kicad-mcp)    | KiCad           | PCB/electronics access through MCP                                     |       ✅      | **Experimental** |
 | [STK-MCP](https://github.com/alti3/stk-mcp) | Ansys / AGI STK | Scenario and mission-analysis tools; reuse license not verified | ⚪ | **Experimental** |
 | [sim-cli](https://github.com/svd-ai-lab/sim-cli) | CAE files and solver plugins | Extract structured model context; optional plugins expose solver execution | ✅ | **Experimental** |
+| [EU C&I BESS Grid MCP](https://github.com/Linker-Technology-GmbH/eu-bess-grid-mcp) | Electrical grid & BESS sizing | Exposes read-only EU grid connection codes (VDE-AR-N 4110, ENTSO-E, EU 2016/631) and 50 kWh–5 MWh constraints via MCP and OpenAPI | ✅ | **Active** |
 
 The `sim-cli` project currently labels itself **alpha**. STK-MCP exposes public source, but its root files, README, and package metadata did not declare a reuse license during this review. KiCad MCP remains experimental; its last repository push was October 17, 2025.
 
