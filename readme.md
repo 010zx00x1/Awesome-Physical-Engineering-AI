@@ -138,6 +138,7 @@ Systems where AI materially creates, modifies, interprets, reconstructs, or vali
 | [AgentSCAD](https://github.com/Kevoyuan/AgentSCAD)       | Generate and repair parametric CAD                            | LLM generation + deterministic geometry/manufacturing validation | SCAD, STL, validation artifacts           |       ✅      | **Active**       |
 | [CAD Skills](https://github.com/earthtojake/text-to-cad) | Generate, inspect, modify, and validate engineering artifacts | Coding-agent skills backed by deterministic CAD tooling          | STEP, STL, 3MF, DXF and related artifacts |       ✅      | **Active**       |
 | [FreeCAD AI](https://github.com/ghbalf/freecad-ai)       | Conversational modeling inside FreeCAD                        | LLM-generated FreeCAD Python                                     | Native FreeCAD geometry                   |       ✅      | **Experimental** |
+| [CADground](https://github.com/flatlogic/cadground) | Inspect scans and reconstruct editable CAD | Agent-controlled viewpoints and MCP measurement / geometry tools | Measurements, editable CAD, STEP and STL | ✅ | **Active** |
 
 ### Proprietary / hosted
 
