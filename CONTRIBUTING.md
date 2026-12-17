@@ -23,6 +23,15 @@ Describe the AI mechanism and the engineering output. Numerical solvers, CAD ker
 5. In the PR description, provide the primary sources and the date you checked them. Prefer official documentation, release notes, model cards, licenses, and the authors' papers or repositories.
 6. Disclose if you maintain the project or represent its vendor.
 
+## Model releases and benchmarks
+
+Include a general model only when a primary source or named benchmark shows it working on an engineering artifact. Link the model and the task. Identify the tools, access path and an independent check a reader can perform.
+
+- Keep the version and reasoning setting with every score. Include the evaluation date, agent, budget when known, metric and source.
+- Separate the model developer’s results from third-party runs. Label mirrors explicitly. Never transfer a score to a newer version or silently combine different evaluation setups.
+- Distinguish research demonstrations, partner access, downloadable weights and released APIs. Check for retired identifiers and redirects.
+- Record consequential changes in a dated audit. See the [comparison](docs/evaluation/models.md) and the [sample drawing exercise](docs/evaluation/plate.md).
+
 ## Availability and maturity
 
 Use the [README definitions](readme.md#availability--maturity).

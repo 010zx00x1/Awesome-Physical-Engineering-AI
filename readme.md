@@ -7,28 +7,49 @@
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
-[![Last Audit](https://img.shields.io/badge/Last_Audit-October_22_2026-blue.svg)](docs/audits/2026-10-22.md)
+[![Last Audit](https://img.shields.io/badge/Last_Audit-December_17_2026-blue.svg)](docs/audits/2026-12-17.md)
 
-**A curated, high-signal list of AI systems for engineers working with the physical world — CAD, CAE, manufacturing, inspection, materials, robotics, and engineering agents.**
+**AI for engineers who design, simulate, build and inspect physical systems.**
 
-[Submit a Tool](#contributing) · [Report Broken Link](https://github.com/010zx00x1/Awesome-Physical-Engineering-AI/issues/new) · [Suggest Category](https://github.com/010zx00x1/Awesome-Physical-Engineering-AI/issues/new)
+[Models](#engineering-models) · [Full catalog](#contents) · [Benchmarks](#benchmarks-reality-checks) · [Try a drawing](docs/evaluation/plate.md) · [Contribute](#contributing)
 
 </div>
 
 ---
 
-> [!NOTE]
-> **Generative design is not automatically generative AI.**
->
-> Classical topology optimization, numerical search, parametric automation, solvers, CAD kernels, slicers, robotics middleware, and digital-twin infrastructure remain valuable — but they are not labeled AI here unless a learned or agentic component is central to the listed capability.
+<a id="engineering-models"></a>
+
+## Models for engineering work
+
+**December 17, 2026** · [What changed](docs/audits/2026-12-17.md) · [Access and maturity key](#availability--maturity)
+
+Choose the artifact you want to inspect. A model can plan a change, an agent can use a CAD application to make it, and a geometry kernel can measure the result. Record all three when comparing runs.
+
+| Model | Documented workflow | What to check | Access |
+| --- | --- | --- | --- |
+| [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) | Derive drawings from 3D parts, place and route PCB components, iterate on simulations | Compare drawing dimensions to the solid, run board checks and repeat the baseline simulation | 🔒 [ChatGPT, Codex, API](https://developers.openai.com/api/docs/models/gpt-6.3-astra) |
+| [Claude Fable 5.2](https://www.anthropic.com/claude/fable) | Design boards and enclosures with CAD and EDA tools in the [Diode prototype study](https://www.anthropic.com/research/claude-electronics-design) | Inspect net connectivity, connector fit and enclosure clearances before building | 🔒 Claude and API |
+| [Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) | Reconstruct hardware in [BenchCAD](https://benchcad.com/news.html) and manipulate objects in [humanoid simulation](https://artificialanalysis.ai/articles/aa-robotics-sim) | Check geometry and connections separately. Report simulated task success by scenario | 🔒 Gemini API |
+| [Gemini 4 Carbon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/) and [4 Hydrogen](https://developers.googleblog.com/gemini-hydrogen-for-robotics/) | Interpret camera views, build simulated scenes and write robot control code | Check coordinate frames, calibration and recovery from a failed grasp in simulation | 🔒 Gemini API |
+
+<a id="astra-workflows"></a>
+
+### GPT-6.3 Astra in practice
+
+* **Part → drawing** · Ask for projected views and a dimension list tied to features. Open the output in CAD and compare hole coordinates, units and hidden features with the source. [Try the reverse task with a dimensioned plate](docs/evaluation/plate.md).
+* **Board → revision** · Supply the schematic, fixed components and routing constraints. Request a change log. Reopen the board in the [EDA tool](#electronics-pcb-eda-ai) and compare connectivity and design-rule violations against the original.
+* **Recording → inspection notes** · Ask for timestamps, observations and uncertain events. The [Responses API](https://developers.openai.com/api/docs/models/gpt-6.3-astra) accepts audio directly and exposes a video understanding tool. Compare the event timeline with sensor logs before assigning a cause.
+
+> [!TIP]
+> **How much does reasoning effort matter?** On [AdamBench, December 15](https://adam.new/research/adambench/astra-6-3), GPT-6.3 Astra scored **91.5/100 at Max** and **87.9 at High**. GPT-6.2 Astra scored **89.2** and **88.1** respectively. The ordering changed with the setting. These are mean assembly inspection scores in Adam’s CAD environment. [See the comparison and limits](docs/evaluation/models.md).
+
+For specialized models, jump to [text-to-CAD](#research-models-methods), [physics surrogates](#ai-cae-simulation), [materials](#materials-ai) or [robot policies and world models](#robotics-physical-ai).
 
 ---
 
 ## 🗺️ Physical Engineering AI Stack
 
-Engineering AI sits on top of conventional engineering software, geometry kernels, numerical solvers, robotics frameworks, manufacturing systems, and scientific computing.
-
-Agents, MCP servers, and specialized skills increasingly provide the interface between foundation models and those deterministic engineering systems.
+A solver computes a field, a surrogate predicts one, and an agent can run either. This catalog lists the learned or agentic capability alongside its output. Classical optimization, geometry kernels, slicers and middleware are grouped under [Engineering Foundations](#engineering-foundations).
 
 <div align="center">
 
@@ -37,6 +58,8 @@ Agents, MCP servers, and specialized skills increasingly provide the interface b
 </div>
 
 ---
+
+<a id="availability--maturity"></a>
 
 ## Availability & maturity
 
@@ -62,22 +85,23 @@ Agents, MCP servers, and specialized skills increasingly provide the interface b
 
 Vendor claims are not independent benchmarks. **Production** describes documented availability, not certification or independently measured reliability. **Preview** includes beta and limited customer rollouts.
 
-Code, model weights, and datasets can have different licenses. A public repository alone does not establish permission to reuse its code. Availability and maturity were reviewed on **October 22, 2026**; see the [audit notes and unresolved checks](docs/audits/2026-10-22.md).
+Code, model weights and datasets may have different licenses. The [December review](docs/audits/2026-12-17.md) covers new models, community submissions and link checks. See the [October baseline](docs/audits/2026-10-22.md) for earlier classifications.
 
-Descriptions below focus on **what the system actually does to an engineering artifact or workflow**, rather than marketing language.
+For general models, **Access** names the interface used to reach the model. Availability of a model does not imply access to a connected CAD seat or to the tools used in a published study.
 
 ---
 
 ## 🌱 Open-Source Highlights
 
-A substantial part of the most interesting engineering-AI work is open.
+The symbols below distinguish open code from projects with separate model terms.
 
 | Project                                                                                | Domain                          | Availability | Maturity         |
 | -------------------------------------------------------------------------------------- | ------------------------------- | :----------: | ---------------- |
 | [CADAM](https://github.com/Adam-CAD/CADAM)                                             | Parametric CAD generation       |       ✅      | **Active**       |
+| [CADground](https://github.com/flatlogic/cadground) | Scan measurement and reconstruction | ✅ | **Experimental** |
 | [AgentSCAD](https://github.com/Kevoyuan/AgentSCAD)                                     | CAD generation + validation     |       ✅      | **Active**       |
 | [CAD Skills](https://github.com/earthtojake/text-to-cad)                               | CAD / CAE / CAM agent skills    |       ✅      | **Active**       |
-| [FreeCAD AI](https://github.com/ghbalf/freecad-ai)                                     | Conversational FreeCAD          |       ✅      | **Experimental** |
+| [FreeCAD AI](https://github.com/ghbalf/freecad-ai) | Conversational FreeCAD | ✅ | **Experimental** |
 | [freecad-mcp](https://github.com/neka-nat/freecad-mcp)                                 | FreeCAD agent control           |       ✅      | **Active**       |
 | [sim-cli](https://github.com/svd-ai-lab/sim-cli) | CAE file context for agents | ✅ | **Experimental** |
 | [Foam-Agent](https://github.com/csml-rpi/Foam-Agent)                               | Autonomous CFD                  |       ✅      | **Research**     |
@@ -91,7 +115,7 @@ A substantial part of the most interesting engineering-AI work is open.
 | [LeRobot](https://github.com/huggingface/lerobot)                                      | Robot learning                  |       ✅      | **Active**       |
 | [OpenVLA](https://github.com/openvla/openvla)                                          | Vision-language-action robotics |       🟡      | **Research**     |
 | [OpenPI](https://github.com/Physical-Intelligence/openpi)                              | Robot foundation models         |      🟡      | **Research**     |
-| [Isaac GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T)                                   | Robot foundation models         |       ✅      | **Active**     |
+| [Isaac GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T)                                   | Robot foundation models         |       🟡      | **Active**     |
 | [Octo](https://github.com/octo-models/octo)                                            | Generalist robot policies       |       ✅      | **Research**     |
 
 > [!TIP]
@@ -101,8 +125,11 @@ A substantial part of the most interesting engineering-AI work is open.
 
 ---
 
+<a id="contents"></a>
+
 ## Contents
 
+* [Models for engineering work](#engineering-models)
 * [🎨 AI CAD & Engineering Design](#ai-cad-engineering-design)
 * [🔍 Engineering Review, Drawings & Knowledge](#engineering-review-drawings-knowledge)
 * [🧪 AI for CAE & Simulation](#ai-cae-simulation)
@@ -138,6 +165,7 @@ Systems where AI materially creates, modifies, interprets, reconstructs, or vali
 | [AgentSCAD](https://github.com/Kevoyuan/AgentSCAD)       | Generate and repair parametric CAD                            | LLM generation + deterministic geometry/manufacturing validation | SCAD, STL, validation artifacts           |       ✅      | **Active**       |
 | [CAD Skills](https://github.com/earthtojake/text-to-cad) | Generate, inspect, modify, and validate engineering artifacts | Coding-agent skills backed by deterministic CAD tooling          | STEP, STL, 3MF, DXF and related artifacts |       ✅      | **Active**       |
 | [FreeCAD AI](https://github.com/ghbalf/freecad-ai)       | Conversational modeling inside FreeCAD                        | LLM-generated FreeCAD Python                                     | Native FreeCAD geometry                   |       ✅      | **Experimental** |
+| [CADground](https://github.com/flatlogic/cadground) | Measure and reconstruct scanned sites | Agent navigates a scan and calls measurement and modeling tools | Editable geometry and measurements to compare against the scan | ✅ | **Experimental** |
 
 ### Proprietary / hosted
 
@@ -146,6 +174,7 @@ Systems where AI materially creates, modifies, interprets, reconstructs, or vali
 | [Zoo Design Studio + Zookeeper](https://zoo.dev/)                 | Parametric creation, modification, and inspection | LLM agent operating through KCL and Zoo geometry services | Editable parametric CAD                                     |      🔒      | **Production** |
 | [Adam](https://adam.new/)                                         | CAD copilot workflows                             | Agentic reasoning plus native CAD integrations            | Feature-aware CAD edits and automation                      |      🔒      | **Production** |
 | [Prompt2CAD](https://prompt2cad.com/) | Generate and refine dimensioned CAD from text or reference inputs | Agent-driven CAD planning, modeling, and inspection | Editable geometry, STEP/DXF/STL exports, and preliminary parts lists | 🔒 | **Production** |
+| [objekto](https://objekto.io/en/faq) | Design parts for 3D printing | AI writes CAD code and checks printability | Part models and paid STEP, STL or 3MF exports | 🔒 | **Production** |
 | [SOLIDWORKS AI / LEO](https://www.solidworks.com/product/solidworks-design/ai-overview) | Assist modeling, assembly, and documentation workflows | Product-specific AI and virtual companions | Native CAD actions and engineering content; features depend on release | 🔒 | **Production** |
 | [Ansys GeomAI](https://ansys.synopsys.com/products/ai/geomai) | Explore geometry concepts learned from reference designs | Learned geometry representation | New geometry concepts for design exploration | 🔒 | **Production** |
 | [Spectral Labs SGS-1](https://www.spectrallabs.ai/research/SGS-1) | Image / mesh → structured CAD reconstruction      | Generative B-Rep / CAD reconstruction                     | STEP / B-Rep geometry                                       |      🔒      | **Research**   |
@@ -197,6 +226,9 @@ Traditional solvers remain in [Engineering Foundations](#engineering-foundations
 | [Monolith](https://www.monolithai.com/)              | Learn from test and simulation data                                | ML over engineering datasets         | Predictions, anomaly detection and test recommendations |      🔒      | **Production** |
 | [Cosmon Argus](https://www.cosmon.com/) | Coordinate CAD, simulation, and PLM tasks | Engineering agent operating native tool integrations | CAD edits, simulation setup, drawings, and workflow results | 🔒 | **Production** |
 
+> [!NOTE]
+> **A better local result can make the product worse.** In [Mazda’s aerodynamic study with Astra](https://openai.com/index/mazda-openai-automotive-design-astra/), a front panel reduced local pressure deficit by 12.8% in OpenFOAM. A full-car STAR-CCM+ simulation found higher total drag because the wake changed. Check the system objective before accepting a local optimization.
+
 ### Physics-ML tooling
 
 [PhysicsNeMo-CFD](https://github.com/NVIDIA/physicsnemo-cfd) · [DeepXDE](https://github.com/lululxvi/deepxde) · [neuraloperator](https://github.com/neuraloperator/neuraloperator) · [PhiFlow](https://github.com/tum-pbs/PhiFlow)
@@ -230,9 +262,9 @@ AI that materially generates machining strategies, CNC operations, manufacturing
 
 ## 👁️ Inspection & Machine Vision
 
-Manufacturing-specific visual AI stays in Core.
+For video triage with a general model, see [GPT-6.3 Astra in practice](#astra-workflows). The tools below target repeatable inspection tasks.
 
-Generic CV infrastructure remains in Foundations.
+[Engineering Foundations](#engineering-foundations) lists general vision libraries.
 
 ### Open source
 
@@ -269,7 +301,7 @@ AI that learns from sensor or machine-condition data to identify faults, degrada
 | Tool                                             | Engineering task                        | AI mechanism                                         | Output / action                              | Availability | Maturity       |
 | ------------------------------------------------ | --------------------------------------- | ---------------------------------------------------- | -------------------------------------------- | :----------: | -------------- |
 | [Augury Machine Health](https://www.augury.com/) | Machine-health diagnostics              | ML over vibration and condition data                 | Fault alerts and maintenance recommendations |      🔒      | **Production** |
-| [Nanoprecise](https://nanoprecise.io/)           | Rotating-equipment condition monitoring | ML over vibration, acoustic, RPM and thermal signals | Condition and fault alerts                   |      🔒      | **Production** |
+| [Aerie Industrial](https://aerieindustrial.ai/) (formerly Nanoprecise) | Monitor rotating assets | AerieOS agents investigate changes in condition signals | Evidence for diagnoses and maintenance recommendations | 🔒 | **Production** |
 
 The predictive-maintenance-mcp code is MIT-licensed; its bundled example vibration data has separate noncommercial terms. See the [project license](https://github.com/LGDiMaggio/predictive-maintenance-mcp/blob/main/LICENSE).
 
@@ -285,6 +317,8 @@ AI used to predict material behavior, discover candidate materials, or learn pro
 | --------------------------------------------------- | -------------------------------------- | -------------------------------------- | -------------------------------------------------------------------- | :----------: | -------------- |
 | [MatterGen](https://github.com/microsoft/mattergen) | Generate inorganic material candidates | Generative crystal/material model      | Candidate crystal structures conditioned on target properties        |       ✅      | **Research**   |
 | [MatterSim](https://github.com/microsoft/mattersim) | Atomistic materials simulation         | Learned interatomic / foundation model | Energies, forces and material-behavior predictions                   |       ✅      | **Research**   |
+| [UMA](https://huggingface.co/facebook/UMA) | Evaluate candidate atomic structures | Universal interatomic model | Energy and force estimates under the FAIR Chemistry license | 🟡 | **Research** |
+| [MatterSeek](https://www.yuyaomatterseek.net/product-introduction-and-download) | Predict properties or search for inorganic materials | Materials model with retrieval and physical constraints | Predicted properties and candidate designs for testing | 🔒 | **Production** |
 | [Citrine Informatics](https://citrine.io/)          | Materials/process-property modeling    | Materials-specific ML                  | Property predictions, virtual experiments and candidate formulations |      🔒      | **Production** |
 
 Materials databases and conventional analysis libraries such as Materials Project and pymatgen belong in Foundations rather than being labeled AI.
@@ -295,22 +329,34 @@ Materials databases and conventional analysis libraries such as Materials Projec
 
 ## 🤖 Robotics & Physical AI
 
-AI that **perceives and acts through physical machines**.
+A robot policy produces actions. A reasoning model can monitor progress or propose the next task. A world model predicts possible observations. Evaluate each against the output you need.
 
-Traditional robotics middleware and physics simulators remain in Foundations.
+### Robot policies and training libraries
 
 | Project                                                   | Engineering task                              | AI mechanism                                   | Output / action                                  | Availability | Maturity     |
 | --------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------- | ------------------------------------------------ | :----------: | ------------ |
 | [LeRobot](https://github.com/huggingface/lerobot)         | Train and deploy learning-based robot control | Imitation learning, RL and pretrained policies | Robot policies, datasets and actions             |       ✅      | **Active**   |
 | [OpenVLA](https://github.com/openvla/openvla)             | Language-conditioned robot manipulation       | Vision-Language-Action model                   | Robot actions / fine-tuned manipulation policies |       🟡      | **Research** |
 | [OpenPI](https://github.com/Physical-Intelligence/openpi) | General-purpose learned robot control         | Vision-language-action / flow-based policies   | Robot action policies                            |      🟡      | **Research** |
-| [Isaac GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T)      | Generalized robot and humanoid skills         | Vision-Language-Action foundation model        | Robot action trajectories and policies           |       ✅      | **Active** |
+| [Isaac GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T)      | Generalized robot and humanoid skills         | Vision-Language-Action foundation model        | Robot action trajectories and policies           |       🟡      | **Active** |
 | [Octo](https://github.com/octo-models/octo)               | Generalist manipulation policies              | Transformer / diffusion robot policy           | Fine-tunable robot-control policies              |       ✅      | **Research** |
 
 > [!NOTE]
 > ROS 2, MoveIt, MuJoCo, Drake, PyBullet and classical controls remain crucial infrastructure, but are **not AI systems by themselves**.
 
-OpenVLA uses MIT-licensed code with Llama-derived model terms. GR00T N1.7 provides a maintained GA stack, while deployment on a particular robot still requires evaluation. OpenVLA and Octo remain listed as research baselines; their latest repository pushes were March 2025 and July 2024 respectively.
+OpenVLA combines MIT code with Llama-derived terms. [GR00T N1.7](https://github.com/NVIDIA/Isaac-GR00T#license) combines Apache-2.0 code and NVIDIA Open Model License weights. OpenVLA and Octo remain useful research baselines.
+
+### Recent robotics and world models
+
+| Model | Role | Evidence to inspect | Access |
+| --- | --- | --- | --- |
+| [Physical Intelligence π₁](https://www.pi.website/blog/pi1) | Learns actions alongside language, images and video | Task progress over long manipulation sequences and recovery after errors | Partner API beta |
+| [Gemini Robotics 2.5](https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/) | Vision-language-action model for dexterous manipulation | In automotive kitting, the action model moved brackets while Robotics ER tracked the sequence | Partner rollout |
+| [Gemini Robotics ER 2 streaming](https://ai.google.dev/gemini-api/docs/robotics-streaming) | Monitors a live video stream | Compare progress reports with labeled task transitions and missed steps | Dedicated preview endpoint |
+| [NVIDIA GR00T 2](https://research.nvidia.com/labs/gear/gr00t-2/) | Jointly predicts future video and robot actions | Check results for the specific hand, gripper and demonstration source | Research report |
+| [NVIDIA Cosmos 3 Nano](https://huggingface.co/nvidia/Cosmos3-Nano) | Models scenes, future video and actions | Compare generated futures with observed trajectories on held-out recordings | Downloadable weights under OpenMDW 1.1 |
+
+For agents that write robot control code, see [general models](#engineering-models). Compare [real-arm and simulated trials](#benchmarks-reality-checks) separately.
 
 ---
 
@@ -322,6 +368,7 @@ EDA is in scope when AI performs engineering design, verification, implementatio
 
 | Tool                                                                                                                               | Engineering task                       | AI mechanism                                    | Output / action                                                       | Availability | Maturity       |
 | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------- | :----------: | -------------- |
+| [Knit](https://knitpcb.com/en/) | Revise PCB placement and routing around fixed components | AI uses schematic context, board rules and user markup | Edits in Altium Designer or Cadence Allegro on Windows | 🔒 | **Production** |
 | [Siemens Fuse EDA AI Agent](https://www.siemens.com/en-us/products/fuse-eda-ai-system/agent/)                                             | Semiconductor, 3D-IC and PCB workflows | Domain-scoped agent architecture                | Design, verification and sign-off workflow orchestration              |      🔒      | **Production** |
 | [Synopsys AgentEngineer / Autopilot](https://www.synopsys.com/ai/agentic-ai.html) | Orchestrate verification, implementation, and related engineering workflows | Domain agents coordinated through the Autopilot platform | RTL, testbench, implementation, and analysis workflows | 🔒 | **Announced** |
 | [Cadence AuraStack AI Super Agent](https://www.cadence.com/en_US/home/tools/pcb-design-and-analysis/aurastack-ai-super-agent.html) | PCB and advanced-package engineering   | Super-agent coordinating specialized EDA agents | Planning, constraints, implementation, DFM and multiphysics workflows |      🔒      | **Announced**  |
@@ -344,6 +391,8 @@ Official vendor integrations, mature OSS systems, and small proof-of-concepts sh
 
 | Connector                                                                                               | Target                 | What it exposes                                       | Availability | Maturity       |
 | ------------------------------------------------------------------------------------------------------- | ---------------------- | ----------------------------------------------------- | :----------: | -------------- |
+| [Adam MCP](https://adam.new/mcp) | Connected CAD and CAE applications | Inspect the active model, modify native features and check the revised document | 🔒 | **Production** |
+| [Google Antigravity Robotics plugin](https://developers.googleblog.com/gemini-hydrogen-for-robotics/) | MuJoCo and supported robot hardware | Build simulated scenes, connect cameras and calibrate a robot arm | 🔒 | **Production** |
 | [Autodesk Fusion MCP Server](https://help.autodesk.com/view/ADSKMCP/ENU/?guid=ADSKMCP_FusionDesktopMcp_autodesk_fusion_mcp_server_html) | Fusion desktop | Modeling and commands in a running local Fusion session | 🔒 | **Production** |
 | [Autodesk Fusion Data MCP](https://help.autodesk.com/view/fusion360/ENU/?guid=FMCP-OVERVIEW) | Fusion cloud data | Hubs, projects, folders, items, and access management | 🔒 | **Production** |
 | [Autodesk Revit MCP Server](https://help.autodesk.com/view/ADSKMCP/ENU/?guid=ADSKMCP_RevitMcp_revit_mcp_server_html) | Revit 2027.2 | Read, write, and experimental model tools in technical preview | 🔒 | **Preview** |
@@ -369,9 +418,10 @@ Official vendor integrations, mature OSS systems, and small proof-of-concepts sh
 | [Onshape MCP](https://github.com/hedless/onshape-mcp)    | Onshape         | Programmatic CAD modeling through the Onshape API                      |       ✅      | **Experimental** |
 | [KiCad MCP](https://github.com/lamaalrajih/kicad-mcp)    | KiCad           | PCB/electronics access through MCP                                     |       ✅      | **Experimental** |
 | [STK-MCP](https://github.com/alti3/stk-mcp) | Ansys / AGI STK | Scenario and mission-analysis tools; reuse license not verified | ⚪ | **Experimental** |
+| [EU C&I BESS Grid MCP](https://github.com/Linker-Technology-GmbH/eu-bess-grid-mcp) | Battery storage engineering | Retrieve grid references and inverter–battery pairings for review against original specifications | ✅ | **Experimental** |
 | [sim-cli](https://github.com/svd-ai-lab/sim-cli) | CAE files and solver plugins | Extract structured model context; optional plugins expose solver execution | ✅ | **Experimental** |
 
-The `sim-cli` project currently labels itself **alpha**. STK-MCP exposes public source, but its root files, README, and package metadata did not declare a reuse license during this review. KiCad MCP remains experimental; its last repository push was October 17, 2025.
+For `sim-cli`, distinguish file inspection from optional solver execution. STK-MCP still lacks a verified reuse license. Check KiCad version compatibility before relying on its community bridge.
 
 ### Safety for engineering agents
 
@@ -387,6 +437,7 @@ Agents that can modify CAD, simulation inputs, BOMs, CAM data, or machine instru
 
 | Work                                              | Year / venue           | Contribution                                                                    |
 | ------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------- |
+| [FutureCAD-7B](https://huggingface.co/jhlee11/FutureCAD-7B) | 2026 | Generates CadQuery code from text. The model card distinguishes supervised and reinforcement-trained checkpoints |
 | [Cadrille](https://arxiv.org/abs/2505.22914)      | ICLR 2026 Oral         | Multimodal CAD reconstruction from point clouds, images and text with online RL |
 | [ToolCAD](https://arxiv.org/abs/2604.07960)       | 2026                   | Tool-using LLM agents for text-to-CAD                                           |
 | [CAD-Llama](https://arxiv.org/abs/2505.04481)     | CVPR 2025              | LLM framework for parametric CAD command generation                             |
@@ -411,12 +462,16 @@ Agents that can modify CAD, simulation inputs, BOMs, CAM data, or machine instru
 
 ## 📊 Benchmarks & Reality Checks
 
-Engineering AI should be evaluated on **engineering correctness**, not only visual similarity.
+[Compare model results](docs/evaluation/models.md) · [Run a plate reconstruction and edit test](docs/evaluation/plate.md)
 
 | Benchmark                                          | What it tests                                               | Why it matters                                                          |
 | -------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------- |
 | [CADBench](https://arxiv.org/abs/2605.10873) | Multimodal CAD program generation across five input modalities | Measures geometry, executability, and program compactness |
-| [BenchCAD](https://arxiv.org/abs/2605.10865)       | Execution-verified industrial-style CAD programs            | Tests whether generated CAD executes and preserves parametric structure |
+| [BenchCAD 2.1 Core](https://benchcad.com/) | Reconstruct parts, assemblies and circuit connectivity across 100 cases | Compare [Kaggle runs](https://www.kaggle.com/benchmarks/benchcad-org/benchcad-2-1-core) under the same budget. [Original paper](https://arxiv.org/abs/2605.10865) |
+| [AdamBench](https://adam.new/research/adambench) | Design a complete mechanical assembly from requirements | Two model judges inspect geometry using task rubrics. Check tool access and assembly order independently |
+| [PCB-Bench](https://github.com/digailab/PCB-Bench) | Reason about board layouts, traces and vias | Distinguishes layout comprehension from the ability to deliver a routed board |
+| [AA-Robotics](https://artificialanalysis.ai/articles/aa-robotics/) | Coding agents controlling a real six-axis arm on eight tasks | Tests perception and recovery with physical hardware |
+| [AA-Robotics-Sim](https://artificialanalysis.ai/articles/aa-robotics-sim) | Ten simulated humanoid tasks with repeated episodes | Break down success by task and inspect partial credit |
 | [Text2CAD-Bench](https://arxiv.org/abs/2605.18430) | Text-to-CAD from simple to complex topology                 | Separates primitive success from robust feature generation              |
 | [MUSE](https://arxiv.org/abs/2605.28579) | Multi-component B-Rep assemblies and interface geometry | Tests execution, geometry, assembly structure, and functional consistency |
 | [CFDLLMBench / FoamBench](https://arxiv.org/abs/2509.20374) | CFD knowledge, numerical reasoning, and executable workflows | Measures solution accuracy and convergence as well as code execution |
@@ -441,7 +496,8 @@ These are important building blocks for engineering AI systems, but **they are n
 
 * [FreeCAD](https://www.freecad.org/)
 * [CadQuery](https://github.com/CadQuery/cadquery)
-* [build123d](https://github.com/gumyr/build123d)
+* [build123d](https://github.com/build123d/build123d)
+* [Arris](https://github.com/arris-labs/arris) — Rust B-Rep kernel for programmatic CAD
 * [OpenCASCADE / OCCT](https://occt3d.com/open-cascade-technology/index.html)
 * [OpenSCAD](https://openscad.org/)
 * [KCL](https://zoo.dev/)
@@ -596,8 +652,11 @@ This is the project's curation history: entries that were removed, moved to Foun
 
 | Resource                                                                                       | Focus                                       |
 | ---------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| [MIT CSAIL frontier models survey](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/) | Evidence and case studies in computational design, 3D modeling and robotics |
+| [Awesome Embodied AI](https://github.com/fendouai/awesome-embodied-ai) | Bilingual index of robot hardware, manufacturers and engineering resources |
+| [China Manufacturing Knowledge Base](https://github.com/life908/china-manufacturing-knowledge-base) | Chinese-language sector guides to materials, processes, terminology and quality checks |
 | [Flocode Newsletter](https://flocode.dev/)                                                 | Python for civil and structural engineers   |
-| [Structural Python](https://www.structuralpython.com/)                                         | Automated structural-engineering toolkits   |
+| [Structural Python](https://structuralpython.com/)                                         | Automated structural-engineering toolkits   |
 | [Python Libraries for Engineers](https://github.com/joreilly86/Python-Libraries-for-Engineers) | Python resources for engineers              |
 | [MIT OCW: Mechanical Engineering](https://ocw.mit.edu/search/?d=Mechanical%20Engineering&s=department_course_numbers.sort_coursenum)         | Free mechanical-engineering courses         |
 | [awesome-mecheng](https://github.com/m2n037/awesome-mecheng)                                   | General mechanical-engineering awesome list |
@@ -612,9 +671,7 @@ This is the project's curation history: entries that were removed, moved to Foun
 
 </div>
 
-Contributions are welcome.
-
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+[Suggest a project or report a broken link](https://github.com/010zx00x1/Awesome-Physical-Engineering-AI/issues/new) · [Read the contribution guide](CONTRIBUTING.md)
 
 <div align="center">
 
