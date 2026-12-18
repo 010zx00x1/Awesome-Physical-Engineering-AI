@@ -662,6 +662,7 @@ This is the project's curation history: entries that were removed, moved to Foun
 | [awesome-mecheng](https://github.com/m2n037/awesome-mecheng)                                   | General mechanical-engineering awesome list |
 | [awesome-digital-twins](https://github.com/edt-community/awesome-digital-twins)                | Digital-twin resources                      |
 | [Roboflow Universe](https://universe.roboflow.com/)                                            | Computer-vision datasets                    |
+| [China Manufacturing Knowledge Base](https://zhizaofde.com/en/kb/)                             | 51-sector GB/T 4754-2017 bilingual manufacturing specs, tolerances, and export standards (CC BY 4.0, v0.1 draft) |
 
 ---
 
