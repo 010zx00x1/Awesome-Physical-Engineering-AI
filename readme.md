@@ -372,6 +372,7 @@ EDA is in scope when AI performs engineering design, verification, implementatio
 | [Siemens Fuse EDA AI Agent](https://www.siemens.com/en-us/products/fuse-eda-ai-system/agent/)                                             | Semiconductor, 3D-IC and PCB workflows | Domain-scoped agent architecture                | Design, verification and sign-off workflow orchestration              |      🔒      | **Production** |
 | [Synopsys AgentEngineer / Autopilot](https://www.synopsys.com/ai/agentic-ai.html) | Orchestrate verification, implementation, and related engineering workflows | Domain agents coordinated through the Autopilot platform | RTL, testbench, implementation, and analysis workflows | 🔒 | **Announced** |
 | [Cadence AuraStack AI Super Agent](https://www.cadence.com/en_US/home/tools/pcb-design-and-analysis/aurastack-ai-super-agent.html) | PCB and advanced-package engineering   | Super-agent coordinating specialized EDA agents | Planning, constraints, implementation, DFM and multiphysics workflows |      🔒      | **Announced**  |
+| [Knit](https://knitpcb.com/en/) | PCB component placement and trace routing in Altium Designer and Cadence Allegro | Agent acting on schematic, design rules and engineer instructions | Edited board layout, read back for engineer review | 🔒 | **Preview** |
 
 Community KiCad agent integrations are listed under [MCP Servers, Connectors & Agent Skills](#mcp-connectors-agent-skills).
 
