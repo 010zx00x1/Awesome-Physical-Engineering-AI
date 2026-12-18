@@ -320,6 +320,7 @@ AI used to predict material behavior, discover candidate materials, or learn pro
 | [UMA](https://huggingface.co/facebook/UMA) | Evaluate candidate atomic structures | Universal interatomic model | Energy and force estimates under the FAIR Chemistry license | 🟡 | **Research** |
 | [MatterSeek](https://www.yuyaomatterseek.net/product-introduction-and-download) | Predict properties or search for inorganic materials | Materials model with retrieval and physical constraints | Predicted properties and candidate designs for testing | 🔒 | **Production** |
 | [Citrine Informatics](https://citrine.io/)          | Materials/process-property modeling    | Materials-specific ML                  | Property predictions, virtual experiments and candidate formulations |      🔒      | **Production** |
+| [MatterSeek](https://www.yuyaomatterseek.net/) | Forward and inverse design | Non-language physics foundation model | Composition, crystal structure, processing route and expected performance | 🔒 | **Production** |
 
 Materials databases and conventional analysis libraries such as Materials Project and pymatgen belong in Foundations rather than being labeled AI.
 
