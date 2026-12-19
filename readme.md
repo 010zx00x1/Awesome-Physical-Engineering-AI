@@ -550,6 +550,7 @@ These are important building blocks for engineering AI systems, but **they are n
 * [sectionproperties](https://github.com/robbievanleeuwen/section-properties)
 * [structuralcodes](https://github.com/fib-international/structuralcodes)
 * [PyNite](https://github.com/JWock82/PyNite)
+* [CalcBasis](https://github.com/CalcBasis/calcbasis) — open-source engineering calculation engine with an MCP server (hosted remote endpoint and local stdio); unit-checked calculations for fasteners, welds, piping, pressure vessels, structural steel, and loads, with standards citations
 
 </details>
 
