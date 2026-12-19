@@ -166,6 +166,7 @@ Systems where AI materially creates, modifies, interprets, reconstructs, or vali
 | [CAD Skills](https://github.com/earthtojake/text-to-cad) | Generate, inspect, modify, and validate engineering artifacts | Coding-agent skills backed by deterministic CAD tooling          | STEP, STL, 3MF, DXF and related artifacts |       ✅      | **Active**       |
 | [FreeCAD AI](https://github.com/ghbalf/freecad-ai)       | Conversational modeling inside FreeCAD                        | LLM-generated FreeCAD Python                                     | Native FreeCAD geometry                   |       ✅      | **Experimental** |
 | [CADground](https://github.com/flatlogic/cadground) | Measure and reconstruct scanned sites | Agent navigates a scan and calls measurement and modeling tools | Editable geometry and measurements to compare against the scan | ✅ | **Experimental** |
+| [TrueDraft CAD](https://github.com/truedraftcad/truedraft-cad) | Vision-assisted sketch/photo → 2D/3D floor plan CAD | Vision tracing + deterministic Gauss-Newton wall constraint & polygon snapping | Interactive 2D/3D plans, DXF, OBJ, STL, Blueprint PDF | ✅ | **Active** |
 
 ### Proprietary / hosted
 
