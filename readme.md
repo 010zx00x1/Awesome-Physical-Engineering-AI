@@ -420,6 +420,7 @@ Official vendor integrations, mature OSS systems, and small proof-of-concepts sh
 | [STK-MCP](https://github.com/alti3/stk-mcp) | Ansys / AGI STK | Scenario and mission-analysis tools; reuse license not verified | ⚪ | **Experimental** |
 | [EU C&I BESS Grid MCP](https://github.com/Linker-Technology-GmbH/eu-bess-grid-mcp) | Battery storage engineering | Retrieve grid references and inverter–battery pairings for review against original specifications | ✅ | **Experimental** |
 | [sim-cli](https://github.com/svd-ai-lab/sim-cli) | CAE files and solver plugins | Extract structured model context; optional plugins expose solver execution | ✅ | **Experimental** |
+| [Thermal Engineering MCP](https://github.com/ltt2003m-hash/thermal-engineering-mcp) | Heat exchangers & DXF flanges | Zero-dependency STDIO MCP server for DN25-DN300 5-standard flange lookup/DXF, bare-core coil weight audit & 09CrCuSb acid dew point | ✅ | **Active** |
 
 For `sim-cli`, distinguish file inspection from optional solver execution. STK-MCP still lacks a verified reuse license. Check KiCad version compatibility before relying on its community bridge.
 
