@@ -420,6 +420,7 @@ Official vendor integrations, mature OSS systems, and small proof-of-concepts sh
 | [STK-MCP](https://github.com/alti3/stk-mcp) | Ansys / AGI STK | Scenario and mission-analysis tools; reuse license not verified | ⚪ | **Experimental** |
 | [EU C&I BESS Grid MCP](https://github.com/Linker-Technology-GmbH/eu-bess-grid-mcp) | Battery storage engineering | Retrieve grid references and inverter–battery pairings for review against original specifications | ✅ | **Experimental** |
 | [sim-cli](https://github.com/svd-ai-lab/sim-cli) | CAE files and solver plugins | Extract structured model context; optional plugins expose solver execution | ✅ | **Experimental** |
+| [itwalks](https://github.com/abdumutalipabay0/itwalks) | Small legged robots with hobby servos | Agent skill: the agent designs the body, a MuJoCo search finds and tests its gait; writes a 3D page and Arduino, ESP32 or Pico programs. Simulation only so far | ✅ | **Experimental** |
 
 For `sim-cli`, distinguish file inspection from optional solver execution. STK-MCP still lacks a verified reuse license. Check KiCad version compatibility before relying on its community bridge.
 
