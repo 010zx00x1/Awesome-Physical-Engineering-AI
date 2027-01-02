@@ -497,6 +497,7 @@ These are important building blocks for engineering AI systems, but **they are n
 * [FreeCAD](https://www.freecad.org/)
 * [CadQuery](https://github.com/CadQuery/cadquery)
 * [build123d](https://github.com/build123d/build123d)
+* [Arc](https://github.com/Archee-Studio/arc) — text language for mechanical parts that checks fits and rules and writes drawings and STEP
 * [Arris](https://github.com/arris-labs/arris) — Rust B-Rep kernel for programmatic CAD
 * [OpenCASCADE / OCCT](https://occt3d.com/open-cascade-technology/index.html)
 * [OpenSCAD](https://openscad.org/)
